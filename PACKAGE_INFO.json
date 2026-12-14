@@ -1,0 +1,10 @@
+{
+  "project": "Food prices in Ireland, March to June 1922",
+  "entries": 24,
+  "price_values": 144,
+  "slides": 12,
+  "uploaded_ppt_sha256": "f32f91a7821495a2f3709d237d46195c0b9db366db8ef7d602b5b8240fb40c23",
+  "ppt_content_unchanged": true,
+  "run_command": ".\\.venv\\Scripts\\python.exe .\\plot_for_ppt.py",
+  "existing_github": "https://github.com/wangxinyuanb612-afk/irish-food-prices-1922"
+}

@@ -1,0 +1,57 @@
+本包对应：Food prices in Ireland, March to June 1922，24项食品报价、144个价格。
+This package matches the uploaded price-comparison PPT, not the 25-entry food-budget project.
+
+推荐：保留你已经装好库的 i2 文件夹，复制本包项目内容进去。
+1. 解压 ZIP，打开里面的 irish_food_prices_1922 文件夹。
+2. 把这个文件夹里面的全部内容复制到：
+   C:\Users\123\Desktop\第七个学期\i2
+   不要把整个 irish_food_prices_1922 文件夹套在 i2 里面。
+   保留 i2 原来的 .venv 和 .git；这两个文件夹没有包含在本包中。
+   Windows 若询问 README、requirements、SOURCES 等同名文件，选择替换。
+3. VS Code 选择 File > Open Folder，打开 i2。
+4. 在 Terminal > New Terminal 打开的 PowerShell 中，逐行输入：
+
+Set-Location "C:\Users\123\Desktop\第七个学期\i2"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\prepare_data.py
+.\.venv\Scripts\python.exe .\rebuild_data.py
+.\.venv\Scripts\python.exe .\plot_for_ppt.py
+
+最后一个命令会先运行 price_analysis.py，再生成4张横版PNG。
+不要再运行旧的 food_analysis.py。那是食品开支项目。
+终端命令只放在终端里，不要粘到 .py 源码里。
+
+应看到：
+IRISH FOOD PRICES, MARCH TO JUNE 1922
+Checked 24 entries and 144 price values.
+             po  other
+Fall         17     15
+Unchanged     2      2
+Rise          5      7
+Same direction: 17/24. Different classification: 7/24.
+Fall in both: 13/24. Rise in both: 3/24.
+June above July 1914 in both series: 24/24.
+Published overall cost-of-living index, March to June: -3.24%.
+
+输出：i2\results\；PPT用图：i2\results\ppt_images\。
+Matplotlib使用Agg保存文件，因此不会弹出绘图窗口。
+若屏幕还在显示土豆排名、25项、food budgets，说明运行了旧脚本。
+
+如果你想在全新的文件夹运行：
+在VS Code打开包含 price_analysis.py 的文件夹，然后在PowerShell逐行输入：
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\prepare_data.py
+.\.venv\Scripts\python.exe .\rebuild_data.py
+.\.venv\Scripts\python.exe .\plot_for_ppt.py
+
+无需API、token或在线下载数据；首次安装依赖需要网络。
+VS Code运行按钮仍可能选择别的Python。最直接的方法是用上述完整解释器路径。
+也可按Ctrl+Shift+P，选择Python: Select Interpreter，再选i2\.venv\Scripts\python.exe。
+
+ENGLISH
+Copy the contents of the extracted project folder into your existing i2 folder.
+Keep its working .venv and Git history. Run the five PowerShell commands above.
+prepare_data.py recreates the CSV from the included source; rebuild_data.py checks it.
+plot_for_ppt.py runs the analysis and exports four slide-sized PNGs.
+The expected output must refer to 24 price entries and 144 prices.

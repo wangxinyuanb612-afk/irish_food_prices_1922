@@ -1,0 +1,67 @@
+目标仓库 / Target repository
+https://github.com/wangxinyuanb612-afk/irish-food-prices-1922
+
+一、先设置为Private
+打开：
+https://github.com/wangxinyuanb612-afk/irish-food-prices-1922/settings
+Settings > General，向下滚动到Danger Zone。
+Change repository visibility > Change visibility > Change to private。
+核对仓库名，按页面提示确认，最后点击Make this repository private。
+回到仓库首页，名称旁边应显示Private。
+这是网页上的仓库设置；git push不会自动改变可见性。
+Private意味着老师需要被邀请为协作者，才能用自己的账号查看。
+
+二、先在i2中运行正确脚本
+按RUN_WINDOWS.txt完成。确认输出24 entries、144 price values。
+
+三、使用Git Bash，逐行执行。不要把这些Git命令放到Python文件里。
+
+cd ~/Desktop/第七个学期/i2
+git status
+git remote -v
+
+此前你已经git init了。不要删除.git，也不需要重新git init。
+若remote -v没有任何输出，只执行下面这一行一次：
+git remote add origin https://github.com/wangxinyuanb612-afk/irish-food-prices-1922.git
+
+若已有origin且地址与上面一致，直接往下。若地址错误，使用：
+git remote set-url origin https://github.com/wangxinyuanb612-afk/irish-food-prices-1922.git
+
+核对提交姓名和邮箱：
+git config user.name "Xinyuan Wang"
+git config --get user.email
+
+如果邮箱没有输出，在GitHub Settings > Emails中复制自己的邮箱或noreply邮箱，
+再执行 git config user.email "你的实际邮箱"，不要照抄占位文字。
+注意user.name和引号之间有空格。
+
+下面这行只取消旧版文件的Git跟踪，文件仍留在电脑中：
+git rm --cached --ignore-unmatch food_analysis.py food_expenditure_1922.csv verification.txt
+
+把这次价格研究的文件加入提交：
+git add price_analysis.py prepare_data.py rebuild_data.py plot_for_ppt.py
+git add .gitignore README.md README_ZH.md requirements.txt
+git add RUN_WINDOWS.txt PUSH_GITHUB.txt SOURCES.md DATA_DICTIONARY.md references.bib
+git add data source results docs presentation PACKAGE_INFO.json VERIFICATION.md
+git status
+git commit -m "Use food price comparison matching the presentation"
+git branch -M main
+git push -u origin main
+
+若弹出GitHub登录窗口，登录你自己的账号完成认证。
+若提示Everything up-to-date，表示当前提交已在远端。
+若提示nothing to commit，先确认git status和这次文件是否已经提交。
+若push提示fetch first或non-fast-forward，说明远端还有本地没有的提交。
+先执行 git pull --rebase origin main；若发生冲突，停在这里，保留报错以便解决。
+不要使用force push。
+
+四、网页核对
+刷新仓库首页，应看到README研究问题、price_analysis.py、data/food_prices_1922.csv。
+results/ppt_images里应有01_food_price_changes.png等四张图。
+仓库名称旁边应显示Private。
+
+English
+Make the existing repository private in its settings, then run the corrected project locally.
+Use the Git Bash commands above to commit and push to the same repository without erasing history.
+The cached removal stops tracking the obsolete budget script and CSV; it keeps your local files.
+Do not upload .venv. The included .gitignore excludes it and the obsolete files.
